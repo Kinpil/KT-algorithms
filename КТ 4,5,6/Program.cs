@@ -52,6 +52,17 @@ public class MinHeap<T> where T : IComparable<T>
             Heapify(smallest);
         }
     }
+
+    // КТ 5
+    public static MinHeap<T> GetHeap(T[] array)
+    {
+        MinHeap<T> heap = new MinHeap<T>();
+        foreach (var item in array)
+        {
+            heap.Insert(item);
+        }
+        return heap;
+    }
 }
 
 public class MaxHeap<T> where T : IComparable<T>
@@ -104,25 +115,68 @@ public class MaxHeap<T> where T : IComparable<T>
             Heapify(largest);
         }
     }
+
+    // КТ 5
+    public static MaxHeap<T> GetHeap(T[] array)
+    {
+        MaxHeap<T> heap = new MaxHeap<T>();
+        foreach (var item in array)
+        {
+            heap.Insert(item);
+        }
+        return heap;
+    }
+}
+
+// КТ 6
+public class PriorityQueue<T> where T : IComparable<T>
+{
+    private MinHeap<T> heap = new MinHeap<T>();
+
+    public void Enqueue(T item)
+    {
+        heap.Insert(item);
+    }
+
+    public T Dequeue()
+    {
+        return heap.Pop();
+    }
+
+    public T Peek()
+    {
+        return heap.Peak();
+    }
 }
 
 public class Program
 {
     public static void Main()
     {
+        // Проверка КТ 4
         MinHeap<int> minHeap = new MinHeap<int>();
         minHeap.Insert(15);
         minHeap.Insert(5);
         minHeap.Insert(10);
+        Console.WriteLine("Min Peak: " + minHeap.Peak());
         
-        Console.WriteLine("Min Peak: " + minHeap.Peak()); // 5
-        Console.WriteLine("Min Pop: " + minHeap.Pop());   // 5
-
         MaxHeap<int> maxHeap = new MaxHeap<int>();
         maxHeap.Insert(15);
         maxHeap.Insert(5);
         maxHeap.Insert(10);
+        Console.WriteLine("Max Peak: " + maxHeap.Peak());
+
+        // Проверка КТ 5
+        int[] arr = { 20, 3, 8, 1 };
+        MinHeap<int> heapFromArray = MinHeap<int>.GetHeap(arr);
+        Console.WriteLine("Peak from GetHeap: " + heapFromArray.Peak());
+
+        // Проверка КТ 6
+        PriorityQueue<string> queue = new PriorityQueue<string>();
+        queue.Enqueue("Задача C");
+        queue.Enqueue("Задача A");
+        queue.Enqueue("Задача B");
         
-        Console.WriteLine("Max Peak: " + maxHeap.Peak()); // 15
+        Console.WriteLine("Priority Queue Dequeue: " + queue.Dequeue()); // Выведет "Задача A"
     }
 }
